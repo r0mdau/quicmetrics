@@ -33,8 +33,8 @@ go run ./cmd/quicmetrics-client -insecure  # generate all metric types for 10s (
 - Go **1.27** with `github.com/quic-go/quic-go v0.66.0`: `*quic.Stream` and `*quic.Conn`
   are structs, and `quic.DialAddr` takes a `context.Context`. Never bring back
   `lucas-clemente/quic-go`.
-- OTel uses the stable metric API (`go.opentelemetry.io/otel` v1.47, Prometheus exporter
-  v0.69). All exporter options live in `server.NewPrometheusMeterProvider`: Prometheus-style
+- OTel uses the stable metric API (`go.opentelemetry.io/otel` v1.48, Prometheus exporter
+  v0.70). All exporter options live in `server.NewPrometheusMeterProvider`: Prometheus-style
   names (`users.online` becomes `users_online_total`) and no `otel_scope_*` labels. Keep them
   there so tests and production expose the same series.
 
