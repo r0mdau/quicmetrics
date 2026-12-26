@@ -30,13 +30,14 @@ go run ./cmd/quicmetrics-client -insecure  # generate all metric types for 10s (
 - golangci-lint and govulncheck are pinned in `tools/go.mod`, a separate module, and run with
   `go tool -modfile=tools/go.mod` through `make lint` and `make vuln`, which CI calls. Bump them
   there, never in the Makefile or the workflow.
-- Go **1.27** with `github.com/quic-go/quic-go v0.66.0`: `*quic.Stream` and `*quic.Conn`
-  are structs, and `quic.DialAddr` takes a `context.Context`. Never bring back
-  `lucas-clemente/quic-go`.
-- OTel uses the stable metric API (`go.opentelemetry.io/otel` v1.48, Prometheus exporter
-  v0.70). All exporter options live in `server.NewPrometheusMeterProvider`: Prometheus-style
-  names (`users.online` becomes `users_online_total`) and no `otel_scope_*` labels. Keep them
-  there so tests and production expose the same series.
+- Versions live in `go.mod` and `tools/go.mod` only: don't repeat them here, where they go stale.
+- QUIC comes from `github.com/quic-go/quic-go`: `*quic.Stream` and `*quic.Conn` are structs,
+  and `quic.DialAddr` takes a `context.Context`. Never bring back `lucas-clemente/quic-go`.
+- OTel uses the stable metric API (`go.opentelemetry.io/otel` and its Prometheus exporter
+  `go.opentelemetry.io/otel/exporters/prometheus`). All exporter options live in
+  `server.NewPrometheusMeterProvider`: Prometheus-style names (`users.online` becomes
+  `users_online_total`) and no `otel_scope_*` labels. Keep them there so tests and production
+  expose the same series.
 
 ## Protocol rules
 
